@@ -1594,14 +1594,12 @@ document.addEventListener('click',e=>{const el=$('#toast');if(el&&el.style.displ
 boot();
 </script><script id="abd-back">
 /* Tombol kembali ke menu utama ABD (hanya navigasi; tidak menyentuh data/database) */
-(function(){var U='index.html';
-function add(){var r=document.getElementById('root');if(!r)return;
- var sd=r.querySelector('.side');
+(function(){var U='index.html#menu';
+var st=document.createElement('style');st.textContent='#abdfab{position:fixed;right:14px;bottom:46px;z-index:60;display:flex;align-items:center;gap:6px;padding:9px 15px;border:0;border-radius:999px;background:#0f766e;color:#fff;font:700 13px/1 system-ui,sans-serif;box-shadow:0 6px 18px #0004;cursor:pointer}#abdfab:hover{background:#0b4f4a}@media print{#abdfab{display:none!important}}';document.head.appendChild(st);
+var f=document.createElement('button');f.id='abdfab';f.type='button';f.className='noprint';f.textContent='⌂ Kembali ke ABD';f.onclick=function(){location.href=U};document.body.appendChild(f);
+function add(){var r=document.getElementById('root');if(!r)return;var sd=r.querySelector('.side');
  if(sd&&!sd.querySelector('.abd-back')){var b=document.createElement('button');b.type='button';b.className='zi abd-back';b.innerHTML='<i>⌂</i>Kembali ke ABD';b.onclick=function(){location.href=U};
-  var out=sd.querySelector('[data-act="logout"]');if(out&&out.parentNode===sd)sd.insertBefore(b,out);else sd.appendChild(b)}
- var au=r.querySelector('.auth');
- if(au&&!au.querySelector('.abd-back')){var a=document.createElement('a');a.className='abd-back';a.href=U;a.textContent='← Kembali ke menu ABD';a.style.cssText='display:block;text-align:center;margin-top:14px;font-size:13px;font-weight:600;color:#0f766e;text-decoration:none';au.appendChild(a)}}
+  var out=sd.querySelector('[data-act="logout"]');if(out&&out.parentNode===sd)sd.insertBefore(b,out);else sd.appendChild(b)}}
 function go(){try{add()}catch(e){}}
-new MutationObserver(go).observe(document.getElementById('root')||document.body,{childList:true});
-go()})();
+new MutationObserver(go).observe(document.getElementById('root')||document.body,{childList:true});go()})();
 </script></body></html>
