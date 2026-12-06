@@ -1592,4 +1592,16 @@ toast=function(m){const el=$('#toast');if(!el)return;const k=toastKind(m),T={ok:
 document.addEventListener('click',e=>{const el=$('#toast');if(el&&el.style.display!='none'&&e.target.closest&&e.target.closest('#toast'))el.style.display='none'});
 
 boot();
+</script><script id="abd-back">
+/* Tombol kembali ke menu utama ABD (hanya navigasi; tidak menyentuh data/database) */
+(function(){var U='index.html';
+function add(){var r=document.getElementById('root');if(!r)return;
+ var sd=r.querySelector('.side');
+ if(sd&&!sd.querySelector('.abd-back')){var b=document.createElement('button');b.type='button';b.className='zi abd-back';b.innerHTML='<i>⌂</i>Kembali ke ABD';b.onclick=function(){location.href=U};
+  var out=sd.querySelector('[data-act="logout"]');if(out&&out.parentNode===sd)sd.insertBefore(b,out);else sd.appendChild(b)}
+ var au=r.querySelector('.auth');
+ if(au&&!au.querySelector('.abd-back')){var a=document.createElement('a');a.className='abd-back';a.href=U;a.textContent='← Kembali ke menu ABD';a.style.cssText='display:block;text-align:center;margin-top:14px;font-size:13px;font-weight:600;color:#0f766e;text-decoration:none';au.appendChild(a)}}
+function go(){try{add()}catch(e){}}
+new MutationObserver(go).observe(document.getElementById('root')||document.body,{childList:true});
+go()})();
 </script></body></html>
